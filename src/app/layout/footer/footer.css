@@ -1,0 +1,100 @@
+.footer {
+  background-color: var(--color-dark-blue-light); /* Usamos el tono más suave para el footer */
+  padding-top: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer__content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr; /* Una columna más ancha para el logo */
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Columna 1: Logo y Eslogan --- */
+.footer__logo-wrapper img {
+  height: 45px;
+  width: auto;
+  margin-bottom: 20px;
+}
+
+.footer__slogan {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+/* --- Títulos de Columna --- */
+.footer__title {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* --- Columna 2: Contacto --- */
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--text-muted); /* Color gris/apagado por defecto */
+  margin-bottom: 15px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer__contact-item:hover {
+  color: var(--color-cyan); /* Se ilumina en cian al pasar el cursor */
+}
+
+.footer-icon {
+  font-size: 1.3rem;
+  color: var(--text-main);
+}
+
+/* --- Columna 3: Enlaces Rápidos --- */
+.footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer__links li {
+  margin-bottom: 12px;
+}
+
+.footer__links a {
+  text-decoration: none;
+  color: #3b82f6; /* El color azul que se ve en tu imagen */
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.footer__links a:hover {
+  color: var(--color-cyan); /* Se ilumina en cian al pasar el cursor */
+  padding-left: 5px;
+}
+
+/* --- Parte inferior y Derechos --- */
+.footer__bottom {
+  padding: 20px 0 40px 0;
+}
+
+.footer__line {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin-bottom: 20px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

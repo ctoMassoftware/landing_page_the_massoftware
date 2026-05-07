@@ -1,0 +1,143 @@
+.contact-section {
+  padding: 100px 0;
+  position: relative;
+  border-top: 1px solid rgba(0, 229, 255, 0.05);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(0, 229, 255, 0.1);
+  color: var(--color-cyan);
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.section-title {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--text-main);
+}
+
+.highlight { color: var(--color-cyan); }
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  max-width: 90%;
+}
+
+.method-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.method-icon {
+  font-size: 1.5rem;
+  background: rgba(17, 34, 64, 0.8);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.method-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.method-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* --- ESTILOS DEL FORMULARIO --- */
+.glass-card {
+  background: rgba(17, 34, 64, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.form-control {
+  width: 100%;
+  background: rgba(10, 25, 47, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+  background: rgba(17, 34, 64, 0.9);
+}
+
+.form-control::placeholder {
+  color: rgba(136, 146, 176, 0.5);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+}
+/* --- ESTILOS DE VALIDACIÓN REACTIVE FORMS --- */
+.form-control.is-invalid {
+  border-color: rgba(255, 74, 74, 0.5);
+  box-shadow: 0 0 10px rgba(255, 74, 74, 0.1);
+}
+
+.error-text {
+  color: #ff4a4a;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  display: block;
+  padding-left: 5px;
+  opacity: 0.9;
+}
+
+/* Cambiar estilo del botón deshabilitado para mejorar UX */
+.btn-submit:disabled {
+  background-color: rgba(136, 146, 176, 0.2);
+  color: rgba(230, 241, 255, 0.4);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}

@@ -1,0 +1,72 @@
+<section class="contact-section" id="contacto">
+  <div class="container contact-grid">
+    
+    <div class="contact-info">
+      <div class="badge"><i class="ph-duotone ph-chat-circle-dots" style="margin-right: 6px; font-size: 1.1rem;"></i> {{ langService.t.contact.badge }}</div>
+      <h2 class="section-title">{{ langService.t.contact.titulo1 }} <br><span class="highlight">{{ langService.t.contact.tituloResalte }}</span></h2>
+      <p class="section-subtitle">
+        {{ langService.t.contact.sub1 }}<strong>{{ langService.t.contact.sub2 }}</strong>.
+      </p>
+      
+      <div class="contact-methods">
+        <div class="method-item">
+          <span class="method-icon"><i class="ph-duotone ph-envelope" style="color: var(--color-cyan);"></i></span>
+          <div>
+            <p class="method-label">{{ langService.t.contact.metodo }}</p>
+            <p class="method-value">hola&#64;massoftware.co</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper glass-card">
+      <form [formGroup]="contactoForm" (ngSubmit)="enviarWhatsApp()" class="custom-form">
+        
+        <div class="form-group">
+          <label>{{ langService.t.contact.lblNombre }}</label>
+          <input type="text" formControlName="nombre" [placeholder]="langService.t.contact.plcNombre" class="form-control" (blur)="capitalizarNombre()" [class.is-invalid]="contactoForm.get('nombre')?.invalid && contactoForm.get('nombre')?.touched">
+          @if (contactoForm.get('nombre')?.invalid && contactoForm.get('nombre')?.touched) {
+            <span class="error-text">Tu nombre completo es requerido.</span>
+          }
+        </div>
+        
+        <div class="form-group">
+          <label>{{ langService.t.contact.lblEmail }}</label>
+          <input type="email" formControlName="email" [placeholder]="langService.t.contact.plcEmail" class="form-control" (blur)="aMinusculas()" [class.is-invalid]="contactoForm.get('email')?.invalid && contactoForm.get('email')?.touched">
+          @if (contactoForm.get('email')?.invalid && contactoForm.get('email')?.touched) {
+            <span class="error-text">Por favor ingresa un correo válido.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>{{ langService.t.contact.lblServicio }}</label>
+          <select formControlName="servicio" class="form-control">
+            <option value="No especificado" disabled selected>{{ langService.t.contact.optDefault }}</option>
+            <option [value]="langService.t.contact.opt1">{{ langService.t.contact.opt1 }}</option>
+            <option [value]="langService.t.contact.opt2">{{ langService.t.contact.opt2 }}</option>
+            <option [value]="langService.t.contact.opt3">{{ langService.t.contact.opt3 }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>{{ langService.t.contact.lblMensaje }}</label>
+          <textarea rows="4" formControlName="mensaje" [placeholder]="langService.t.contact.plcMensaje" class="form-control" (blur)="capitalizarMensaje()" [class.is-invalid]="contactoForm.get('mensaje')?.invalid && contactoForm.get('mensaje')?.touched"></textarea>
+          @if (contactoForm.get('mensaje')?.invalid && contactoForm.get('mensaje')?.touched) {
+            <span class="error-text">Cuéntanos un poco más sobre tu proyecto.</span>
+          }
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+          <button 
+            type="submit" 
+            class="btn-pill btn-submit"
+            style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;"
+            [disabled]="contactoForm.invalid">
+            {{ langService.t.contact.btnCotizar }} <i class="ph-duotone ph-paper-plane-tilt" style="font-size: 1.2rem;"></i>
+          </button>
+        </div>
+        
+      </form>
+    </div>
+  </div>
+</section>
