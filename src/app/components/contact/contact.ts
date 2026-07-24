@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { LanguageService } from '../../services/language.service';
+import { EmailService } from '../../services/email.service';
 
 @Component({
   selector: 'app-contact',
@@ -10,7 +11,10 @@ import { LanguageService } from '../../services/language.service';
 })
 export class Contact {
   
-  constructor(public langService: LanguageService) {}
+  constructor(
+    public langService: LanguageService,
+    private emailService: EmailService
+  ) {}
 
   // --- VARIABLES PARA LA INTERFAZ DE LA IA ---
   cargandoIA: boolean = false;
@@ -44,6 +48,7 @@ export class Contact {
       lblMensaje: 'Cuéntanos tu idea',
       plcMensaje: 'Describe brevemente tu proyecto, objetivos y funcionalidades...',
       btnCotizar: 'Solicitar Cotización ',
+      btnEnviarEmail: 'Enviar por Correo',
       alerta: ' Por favor, revisa que todos los campos estén llenos correctamente.'
     },
     en: {
@@ -65,6 +70,7 @@ export class Contact {
       lblMensaje: 'Tell us your idea',
       plcMensaje: 'Briefly describe your project, objectives, and features...',
       btnCotizar: 'Request a Quote ',
+      btnEnviarEmail: 'Send by Email',
       alerta: ' Please check that all fields are filled correctly.'
     }
   };
@@ -112,6 +118,49 @@ export class Contact {
 
     // Reseteamos el formulario y volvemos a poner el select en su estado inicial
     this.contactoForm.reset({ servicio: 'No especificado' });
+  }
+
+  async enviarFormulario() {
+    // Si el formulario es inválido, marcamos todo como "tocado" para que la UI muestre los errores
+    if (this.contactoForm.invalid) {
+      this.contactoForm.markAllAsTouched();
+      alert(this.textos[this.langService.idiomaActual].alerta);
+      return;
+    }
+
+    // Extraemos los valores limpios directamente del formulario
+    const { nombre, email, servicio, mensaje } = this.contactoForm.value;
+
+    try {
+      const result = await this.emailService.sendContactForm({
+        nombre: nombre || '',
+        email: email || '',
+        servicio: servicio || '',
+        mensaje: mensaje || '',
+      });
+
+      if (result.success) {
+        alert(
+          this.langService.idiomaActual === 'es'
+            ? 'Correo enviado exitosamente. Nos contactaremos pronto.'
+            : 'Email sent successfully. We will contact you soon.'
+        );
+        this.contactoForm.reset({ servicio: 'No especificado' });
+      } else {
+        alert(
+          this.langService.idiomaActual === 'es'
+            ? 'Error al enviar el correo. Intenta nuevamente o usa WhatsApp.'
+            : 'Error sending email. Try again or use WhatsApp.'
+        );
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert(
+        this.langService.idiomaActual === 'es'
+          ? 'Error al enviar el correo.'
+          : 'Error sending email.'
+      );
+    }
   }
 
   // --- FUNCIÓN DEL ARQUITECTO IA (Mantenida sin cambios) ---
