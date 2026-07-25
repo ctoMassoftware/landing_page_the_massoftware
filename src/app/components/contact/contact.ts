@@ -111,7 +111,7 @@ export class Contact {
     const { nombre, email, servicio, mensaje } = this.contactoForm.value;
 
     const texto = ` *Nuevo Lead - MásSoftware*\n\n*Nombre:* ${nombre}\n*Correo:* ${email}\n*Servicio:* ${servicio}\n\n*Detalles del Proyecto:*\n${mensaje}`;
-    const numeroDestino = '573117899331'; 
+    const numeroDestino = '573108030240'; 
     
     const url = `https://wa.me/${numeroDestino}?text=${encodeURIComponent(texto)}`;
     window.open(url, '_blank');
