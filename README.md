@@ -1,59 +1,163 @@
-# Massoftware
+# Massoftware Landing Page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+**AI-First Software Development Landing Page** - Built with Angular 20.3, Server-Side Rendering (SSR), and Twilio Email Integration
 
-## Development server
+![Status](https://img.shields.io/badge/status-production-brightgreen)
+![Angular](https://img.shields.io/badge/Angular-20.3-red)
+![SSR](https://img.shields.io/badge/SSR-Netlify-blue)
+![Twilio](https://img.shields.io/badge/Twilio-SendGrid-orange)
 
-To start a local development server, run:
+## 🚀 Quick Start
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Development Server
 
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The development server runs on `http://localhost:4200/` with hot reload.
+
+### Production Server (SSR)
 
 ```bash
-ng generate --help
+npm run build
+npm run serve:ssr:massoftware
 ```
 
-## Building
+Server runs on `http://localhost:4000` with full SSR rendering.
 
-To build the project run:
+## ✨ Features
+
+- **Multi-language Support** (Spanish/English) - LanguageService for i18n
+- **Server-Side Rendering** - Angular SSR via Netlify Angular Runtime
+- **Contact Form** - Email via Twilio SendGrid + WhatsApp integration
+- **Responsive Design** - Custom CSS, mobile-first approach
+- **Portfolio Section** - Client showcase
+- **Service Cards** - Three core offerings (Web Ecosystems, Mobile Apps, Custom Software)
+- **Process Timeline** - 4-step development methodology
+
+## 🔧 Technology Stack
+
+| Technology | Version | Purpose |
+|-----------|---------|---------|
+| Angular | 20.3.0 | Frontend framework |
+| Express | 5.1.0 | Backend server |
+| Twilio | 5.13.1 | Email integration |
+| SendGrid | 8.1.6 | Email delivery |
+| Netlify Runtime | 4.0.0 | SSR hosting |
+
+## 📧 Email Integration
+
+Implemented Twilio SendGrid for contact form submissions:
+
+```typescript
+// Frontend: EmailService
+POST /api/send-email
+{
+  "nombre": "John Doe",
+  "email": "john@example.com",
+  "servicio": "Web Ecosystem & AI",
+  "mensaje": "Project details..."
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Correo enviado exitosamente"
+}
+```
+
+## 📱 Contact Methods
+
+1. **Email** - Twilio SendGrid integration → contacto@massoftware.co
+2. **WhatsApp** - Direct link to 3108030240 with preformatted message
+
+## 🔐 Environment Variables
+
+Create `.env` file (in `.gitignore`):
 
 ```bash
-ng build
+TWILIO_SID=SK9da24afe925b4f71f8ea3f387d1e21a3
+TWILIO_AUTH_TOKEN=JGcD2Fsev9Bn4v2BaelTCX7k2IMk5Ozq
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 📁 Project Structure
 
-## Running unit tests
+```
+src/app/
+├── components/        # Page sections (hero, services, contact, etc.)
+├── layout/           # Header and footer
+├── services/         # LanguageService, EmailService
+├── app.ts            # Root component
+├── app.routes.ts     # Client routing
+├── app.config.ts     # CSR configuration
+├── app.config.server.ts  # SSR configuration
+└── server.ts         # Express server
+```
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 📚 Available Commands
 
 ```bash
-ng test
+# Development
+npm start                    # Run dev server (http://localhost:4200)
+npm run watch              # Build watch mode
+
+# Production
+npm run build              # Build SSR bundle
+npm run serve:ssr:massoftware  # Run SSR server (http://localhost:4000)
+
+# Testing
+npm test                   # Run unit tests
+ng test --watch           # Watch mode tests
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## 🧪 Testing
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Runs Karma + Jasmine test suite with Chrome launcher.
 
-## Additional Resources
+## 🚀 Deployment
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Configured for **Netlify** deployment:
+
+```bash
+npm run build
+```
+
+Netlify automatically:
+- Builds SSR bundle
+- Publishes from `dist/massoftware/browser/`
+- Routes to serverless function via `netlify.toml`
+
+Visit: https://massoftware.co (when deployed)
+
+## 🔄 Build Output
+
+- **Browser bundle:** `dist/massoftware/browser/`
+- **Server bundle:** `dist/massoftware/server/`
+- **Max budget:** 500kB initial, 1MB total (enforced)
+
+## 🤝 Contributing
+
+1. Create feature branch
+2. Update translations in `LanguageService` if adding text
+3. Test components (`npm test`)
+4. Commit with clear message
+5. Create pull request
+
+## 📞 Support
+
+For questions about the landing page:
+- Email: carlos.martinez@celuweb.com
+- WhatsApp: https://wa.me/573108030240
+
+---
+
+**Last Updated:** 2026-07-25  
+**Build:** Production with Twilio SSR Integration  
+**Status:** Ready for deployment
