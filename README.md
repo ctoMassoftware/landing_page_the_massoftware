@@ -79,8 +79,8 @@ POST /api/send-email
 Create `.env` file (in `.gitignore`):
 
 ```bash
-TWILIO_SID=SK9da24afe925b4f71f8ea3f387d1e21a3
-TWILIO_AUTH_TOKEN=JGcD2Fsev9Bn4v2BaelTCX7k2IMk5Ozq
+TWILIO_SID=your_twilio_sid_here
+TWILIO_AUTH_TOKEN=your_twilio_auth_token_here
 ```
 
 ## 📁 Project Structure
