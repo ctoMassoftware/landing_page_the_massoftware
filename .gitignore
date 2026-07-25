@@ -44,3 +44,7 @@ Thumbs.db
 
 # Environment variables
 .env
+credentials.md
+.superpowers/
+docs/
+test-contact-form.js
