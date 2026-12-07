@@ -1,12 +1,13 @@
-import { Component } from '@angular/core';
-import { LanguageService } from '../../services/language.service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-footer',
-  imports: [],
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })
 export class Footer {
-  constructor(public langService: LanguageService) {}
+  readonly langService = inject(LanguageService);
 }

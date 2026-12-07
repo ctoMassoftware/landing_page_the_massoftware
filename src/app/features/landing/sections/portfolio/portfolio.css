@@ -1,0 +1,136 @@
+/* ==========================================================================
+   PORTFOLIO MARQUEE (SEAMLESS GAPLESS LOOP WITH HOVER PADDING)
+   ========================================================================= */
+
+.portfolio-marquee-section {
+  padding: 60px 0 80px;
+  background-color: var(--color-dark-blue);
+  overflow: hidden;
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.portfolio-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.portfolio-header .section-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  color: var(--text-main);
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0;
+}
+
+.portfolio-header .highlight {
+  color: var(--color-cyan);
+}
+
+/* Contenedor del marquee con padding vertical para evitar que el hover se corte */
+.marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 22px 0; /* Espacio vertical para permitir elevación y resplandor sin recortes */
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 8px 40px 8px 0; /* Padding vertical y gap continuo */
+  flex-shrink: 0;
+}
+
+.logo-item {
+  flex: 0 0 auto;
+  width: 220px;
+  height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-card);
+  background: rgba(10, 25, 47, 0.5);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              background 0.35s ease,
+              box-shadow 0.35s ease;
+  will-change: transform, box-shadow;
+}
+
+/* Hover sin recortes: sube con holgura dentro del padding del wrapper */
+.logo-item:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: var(--border-active);
+  background: rgba(15, 36, 68, 0.85);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 229, 255, 0.22);
+}
+
+.client-logo {
+  max-width: 100%;
+  max-height: 85%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: grayscale(100%);
+  opacity: 0.65;
+  transition: var(--transition);
+}
+
+.logo-item:hover .client-logo {
+  filter: grayscale(0%) drop-shadow(0 0 12px rgba(0, 229, 255, 0.5));
+  opacity: 1;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-marquee-section {
+    padding: 45px 0 60px;
+  }
+
+  .marquee-wrapper {
+    padding: 16px 0;
+  }
+
+  .marquee-group {
+    gap: 24px;
+    padding: 6px 24px 6px 0;
+  }
+
+  .marquee-track {
+    animation-duration: 25s;
+  }
+
+  .logo-item {
+    width: 170px;
+    height: 90px;
+    padding: 8px 16px;
+  }
+}

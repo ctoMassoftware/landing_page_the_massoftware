@@ -2,15 +2,14 @@
    HEADER PRINCIPAL
    ========================================================================== */
 .header {
-  position: fixed; /* Se mantiene arriba al hacer scroll */
   top: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(10, 25, 47, 0.75); /* Azul oscuro semitransparente */
-  backdrop-filter: blur(12px); /* Efecto vidrio esmerilado */
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(0, 229, 255, 0.1);
-  padding: 15px 0;
+  background: rgba(5, 12, 24, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 0;
   transition: var(--transition);
 }
 
@@ -20,11 +19,16 @@
   align-items: center;
 }
 
+.l {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
 /* ==========================================================================
-   EL LOGO DE MASSOFTWARE - PRESENCIA PREMIUM
+   LOGO
    ========================================================================== */
 .logo-wrapper {
-  /* Quitamos el fondo blanco y el padding para que el logo flote libre y sea más grande */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,20 +36,15 @@
 }
 
 .logo img {
-  /* 1. Aumentamos el tamaño base radicalmente (de 35px a 55px) */
-  height: 55px;
+  height: 48px;
   width: auto;
-
-  /* 2. El resplandor blanco/cian detrás para que resalte en el fondo oscuro */
-  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
-
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
   transition: var(--transition);
 }
 
-/* 3. Efecto interactivo al pasar el cursor */
 .logo-wrapper:hover img {
-  transform: scale(1.05); /* Crece ligeramente */
-  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.7))
     drop-shadow(0 0 10px rgba(0, 229, 255, 0.8));
 }
 
@@ -54,28 +53,29 @@
    ========================================================================== */
 .nav {
   display: flex;
-  gap: 35px;
-  align-items: center; /* Alinea los links verticalmente con el nuevo logo grande */
+  gap: 30px;
+  align-items: center;
 }
 
 .nav-link {
   text-decoration: none;
-  color: var(--text-main);
+  color: var(--text-secondary);
   font-size: 0.95rem;
   font-weight: 500;
   transition: var(--transition);
   position: relative;
+  padding: 4px 0;
 }
 
-/* Efecto de línea inferior cian al pasar el cursor */
 .nav-link::after {
   content: '';
   position: absolute;
   width: 0;
   height: 2px;
-  bottom: -5px;
+  bottom: -2px;
   left: 0;
   background-color: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
   transition: var(--transition);
 }
 
@@ -87,69 +87,51 @@
   width: 100%;
 }
 
-/* ==========================================================================
-   BOTÓN CALL TO ACTION (HEADER)
-   ========================================================================== */
-.btn-pill {
-  background-color: var(--color-cyan);
-  color: var(--color-dark-blue);
-  padding: 12px 28px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: var(--transition);
-  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-}
-
-.btn-pill:hover {
-  background-color: var(--color-cyan-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
-}
-
-/* ==========================================================================
-   BOTÓN DE CAMBIO DE IDIOMA (LANGUAGE SWITCHER)
-   ========================================================================== */
+/* Conmutador de idioma */
 .lang-switch {
-  background: rgba(10, 25, 47, 0.6);
+  background: rgba(10, 25, 47, 0.75);
   color: var(--text-main);
-  border: 1px solid rgba(0, 229, 255, 0.2);
-  padding: 8px 16px;
-  border-radius: 30px;
+  border: 1px solid var(--border-subtle);
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   transition: var(--transition);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.5px;
 }
 
 .lang-switch:hover {
   border-color: var(--color-cyan);
-  box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+  transform: translateY(-1px);
   color: var(--color-cyan);
 }
 
 .flag-icon {
   width: 18px;
   height: auto;
-  margin-right: 8px;
-  border-radius: 2px;
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3); /* Pequeña sombrita para la bandera */
+  border-radius: 3px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
 }
 
-/* Media queries para diseño responsivo */
-@media (max-width: 768px) {
+/* Responsivo */
+@media (max-width: 868px) {
   .header__content {
     flex-direction: column;
-    gap: 15px;
+    gap: 16px;
+  }
+
+  .l {
+    gap: 20px;
+    flex-direction: column;
   }
 
   .nav {
@@ -159,18 +141,13 @@
   }
 
   .logo img {
-    height: 45px;
+    height: 42px;
   }
 }
 
 @media (max-width: 480px) {
   .nav {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .btn-pill {
-    padding: 10px 20px;
-    font-size: 0.9rem;
+    gap: 14px;
+    font-size: 0.85rem;
   }
 }

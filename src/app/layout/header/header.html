@@ -1,29 +1,39 @@
-<header class="header">
+<header class="header text-from-top">
   <div class="container header__content">
-    
-    <a href="#" class="logo">
-      <div class="logo-wrapper">
-        <img src="/logo.png" alt="MásSoftware Logo">
-      </div>
-    </a>
+    <div class="l">
+      <a href="#inicio" class="logo" aria-label="MásSoftware Inicio">
+        <div class="logo-wrapper">
+          <img src="/logo.png" alt="MásSoftware Logo" />
+        </div>
+      </a>
 
-    <nav class="nav">
-      <a href="#inicio" class="nav-link">{{ langService.t.header.inicio }}</a>
-      <a href="#proceso" class="nav-link">{{ langService.t.header.proceso }}</a>
-      <a href="#servicios" class="nav-link">{{ langService.t.header.servicios }}</a>
-      <a href="#contacto" class="nav-link">{{ langService.t.header.cotizacion }}</a>
-      
-      <button class="lang-switch" (click)="langService.toggleLanguage()" aria-label="Cambiar idioma">
-        <img 
-          [src]="langService.idiomaActual === 'es' ? 'https://flagcdn.com/w20/co.png' : 'https://flagcdn.com/w20/us.png'" 
-          alt="flag" 
-          class="flag-icon"
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link">{{ langService.t.header.inicio }}</a>
+        <a href="#proceso" class="nav-link">{{ langService.t.header.proceso }}</a>
+        <a href="#servicios" class="nav-link">{{ langService.t.header.servicios }}</a>
+        <a href="#contacto" class="nav-link">{{ langService.t.header.cotizacion }}</a>
+
+        <button
+          type="button"
+          class="lang-switch"
+          (click)="langService.toggleLanguage()"
+          aria-label="Cambiar idioma"
         >
-        {{ langService.t.header.btnLang }}
-      </button>
-    </nav>
+          <img
+            [src]="
+              langService.idiomaActual === 'es'
+                ? 'https://flagcdn.com/w20/co.png'
+                : 'https://flagcdn.com/w20/us.png'
+            "
+            alt=""
+            class="flag-icon"
+            aria-hidden="true"
+          />
+          {{ langService.t.header.btnLang }}
+        </button>
+      </nav>
+    </div>
 
     <a href="#contacto" class="btn-pill">{{ langService.t.header.iniciar }}</a>
-    
   </div>
 </header>

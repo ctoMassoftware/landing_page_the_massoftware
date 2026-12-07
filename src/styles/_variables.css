@@ -1,0 +1,41 @@
+/* --- VARIABLES GLOBALES (DARK MODE MÁSSOFTWARE - AI FIRST) --- */
+:root {
+  /* Fondos y superficies unificados */
+  --color-dark-blue: #050c18;          /* Fondo base ultra-profundo */
+  --color-dark-blue-light: #0a192f;    /* Fondo de secciones secundarias */
+  --color-surface: #0a192f;            /* Superficie para cards y contenedores */
+  --color-surface-elevated: #0f2444;   /* Superficie hover / flotante */
+
+  /* Acentos de marca (Cian Eléctrico y Tech Blue) */
+  --color-cyan: #00e5ff;               /* Cian eléctrico principal */
+  --color-cyan-hover: #33ecff;         /* Cian más claro para hover */
+  --color-cyan-dark: #00b4d8;          /* Cian profundo para degradados */
+  --color-tech-blue: #38bdf8;          /* Azul cielo tech complementario */
+  --color-cyan-glow: rgba(0, 229, 255, 0.45);
+  --color-cyan-glow-subtle: rgba(0, 229, 255, 0.15);
+
+  /* Bordes */
+  --border-subtle: rgba(0, 229, 255, 0.14);
+  --border-active: rgba(0, 229, 255, 0.45);
+  --border-glass: rgba(255, 255, 255, 0.08);
+
+  /* Textos */
+  --text-main: #f1f5f9;                /* Títulos y texto prioritario */
+  --text-secondary: #cbd5e1;           /* Subtítulos y navegación */
+  --text-muted: #8892b0;               /* Párrafos descriptivos */
+  --text-light: #ffffff;
+
+  /* Estados funcionales */
+  --color-success: #10b981;
+  --color-error: #f43f5e;
+  --color-error-bg: rgba(244, 63, 94, 0.12);
+  --color-error-border: rgba(244, 63, 94, 0.35);
+
+  /* Tipografía y radios */
+  --font-main: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.15s ease;
+  --radius-pill: 50px;
+  --radius-card: 24px;
+  --radius-input: 14px;
+}

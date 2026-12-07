@@ -1,0 +1,233 @@
+<section class="contact-section" id="contacto">
+  <div class="container contact-grid">
+    <div class="contact-info text-fade-up">
+      <div class="section-badge contact-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        {{ langService.t.contact.badge }}
+      </div>
+
+      <h2 class="section-title">
+        {{ langService.t.contact.titulo1 }}<br />
+        <span class="highlight text-shimmer text-glow">{{ langService.t.contact.tituloResalte }}</span>
+      </h2>
+
+      <p class="section-subtitle">
+        {{ langService.t.contact.sub1 }}<strong class="highlight-time">{{ langService.t.contact.sub2 }}</strong>.
+      </p>
+
+      <div class="contact-methods">
+        <a href="mailto:hola@massoftware.co" class="method-card">
+          <span class="method-icon" aria-hidden="true">
+            <i class="ph-duotone ph-envelope"></i>
+          </span>
+          <div class="method-details">
+            <span class="method-label">{{ langService.t.contact.metodo }}</span>
+            <span class="method-value">hola&#64;massoftware.co</span>
+          </div>
+          <i class="ph-duotone ph-arrow-up-right method-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://wa.me/573117899331" target="_blank" rel="noopener noreferrer" class="method-card">
+          <span class="method-icon method-icon--whatsapp" aria-hidden="true">
+            <i class="ph-duotone ph-whatsapp-logo"></i>
+          </span>
+          <div class="method-details">
+            <span class="method-label">WhatsApp Directo</span>
+            <span class="method-value">+57 311 789 9331</span>
+          </div>
+          <i class="ph-duotone ph-arrow-up-right method-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="contact-perks">
+        <div class="perk-item">
+          <i class="ph-duotone ph-check-circle perk-icon" aria-hidden="true"></i>
+          <span>Respuesta técnica garantizada en &lt; 24h</span>
+        </div>
+        <div class="perk-item">
+          <i class="ph-duotone ph-shield-check perk-icon" aria-hidden="true"></i>
+          <span>Acuerdo de confidencialidad estricto</span>
+        </div>
+        <div class="perk-item">
+          <i class="ph-duotone ph-code perk-icon" aria-hidden="true"></i>
+          <span>Arquitectura AI-First a la medida</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper glass-card">
+      <form [formGroup]="contactoForm" (ngSubmit)="enviarWhatsApp()" class="custom-form">
+        <!-- Nombre -->
+        <div class="form-group">
+          <label for="contact-nombre">{{ langService.t.contact.lblNombre }}</label>
+          <div class="input-wrapper">
+            <i class="ph-duotone ph-user input-icon" aria-hidden="true"></i>
+            <input
+              id="contact-nombre"
+              type="text"
+              formControlName="nombre"
+              [placeholder]="langService.t.contact.plcNombre"
+              class="form-control"
+              (blur)="capitalizarNombre()"
+              [class.is-invalid]="contactoForm.get('nombre')?.invalid && contactoForm.get('nombre')?.touched"
+            />
+            @if (contactoForm.get('nombre')?.valid && contactoForm.get('nombre')?.touched) {
+              <i class="ph-duotone ph-check-circle input-status-icon" aria-hidden="true"></i>
+            }
+          </div>
+          @if (contactoForm.get('nombre')?.invalid && contactoForm.get('nombre')?.touched) {
+            <span class="error-text">{{ langService.t.contact.errNombre }}</span>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="contact-email">{{ langService.t.contact.lblEmail }}</label>
+          <div class="input-wrapper">
+            <i class="ph-duotone ph-at input-icon" aria-hidden="true"></i>
+            <input
+              id="contact-email"
+              type="email"
+              formControlName="email"
+              [placeholder]="langService.t.contact.plcEmail"
+              class="form-control"
+              (blur)="aMinusculas()"
+              [class.is-invalid]="contactoForm.get('email')?.invalid && contactoForm.get('email')?.touched"
+            />
+            @if (contactoForm.get('email')?.valid && contactoForm.get('email')?.touched) {
+              <i class="ph-duotone ph-check-circle input-status-icon" aria-hidden="true"></i>
+            }
+          </div>
+          @if (contactoForm.get('email')?.invalid && contactoForm.get('email')?.touched) {
+            <span class="error-text">{{ langService.t.contact.errEmail }}</span>
+          }
+        </div>
+
+        <!-- Selector Interactivo de Servicios (Chips) -->
+        <div class="form-group">
+          <label for="contact-servicio">{{ langService.t.contact.lblServicio }}</label>
+          <div class="service-chips-grid">
+            <button
+              type="button"
+              class="service-chip"
+              [class.service-chip--active]="contactoForm.get('servicio')?.value === langService.t.contact.opt1"
+              (click)="seleccionarServicio(langService.t.contact.opt1)"
+            >
+              <i class="ph-duotone ph-desktop chip-icon" aria-hidden="true"></i>
+              <span>{{ langService.t.contact.opt1 }}</span>
+              @if (contactoForm.get('servicio')?.value === langService.t.contact.opt1) {
+                <i class="ph-duotone ph-check-circle chip-active-mark" aria-hidden="true"></i>
+              }
+            </button>
+
+            <button
+              type="button"
+              class="service-chip"
+              [class.service-chip--active]="contactoForm.get('servicio')?.value === langService.t.contact.opt2"
+              (click)="seleccionarServicio(langService.t.contact.opt2)"
+            >
+              <i class="ph-duotone ph-device-mobile chip-icon" aria-hidden="true"></i>
+              <span>{{ langService.t.contact.opt2 }}</span>
+              @if (contactoForm.get('servicio')?.value === langService.t.contact.opt2) {
+                <i class="ph-duotone ph-check-circle chip-active-mark" aria-hidden="true"></i>
+              }
+            </button>
+
+            <button
+              type="button"
+              class="service-chip"
+              [class.service-chip--active]="contactoForm.get('servicio')?.value === langService.t.contact.opt3"
+              (click)="seleccionarServicio(langService.t.contact.opt3)"
+            >
+              <i class="ph-duotone ph-cpu chip-icon" aria-hidden="true"></i>
+              <span>{{ langService.t.contact.opt3 }}</span>
+              @if (contactoForm.get('servicio')?.value === langService.t.contact.opt3) {
+                <i class="ph-duotone ph-check-circle chip-active-mark" aria-hidden="true"></i>
+              }
+            </button>
+          </div>
+
+          <!-- Select accesible de respaldo -->
+          <select id="contact-servicio" formControlName="servicio" class="sr-only">
+            <option value="No especificado" disabled>
+              {{ langService.t.contact.optDefault }}
+            </option>
+            <option [value]="langService.t.contact.opt1">{{ langService.t.contact.opt1 }}</option>
+            <option [value]="langService.t.contact.opt2">{{ langService.t.contact.opt2 }}</option>
+            <option [value]="langService.t.contact.opt3">{{ langService.t.contact.opt3 }}</option>
+          </select>
+        </div>
+
+        <!-- Mensaje / Detalles -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="contact-mensaje">{{ langService.t.contact.lblMensaje }}</label>
+            <span
+              class="char-counter"
+              [class.char-counter--filled]="(contactoForm.get('mensaje')?.value?.length || 0) >= 10"
+            >
+              {{ contactoForm.get('mensaje')?.value?.length || 0 }} / 3000
+            </span>
+          </div>
+          <div class="input-wrapper input-wrapper--textarea">
+            <textarea
+              id="contact-mensaje"
+              rows="4"
+              formControlName="mensaje"
+              [placeholder]="langService.t.contact.plcMensaje"
+              class="form-control form-textarea"
+              (blur)="capitalizarMensaje()"
+              [class.is-invalid]="contactoForm.get('mensaje')?.invalid && contactoForm.get('mensaje')?.touched"
+            ></textarea>
+          </div>
+          @if (contactoForm.get('mensaje')?.invalid && contactoForm.get('mensaje')?.touched) {
+            <span class="error-text">{{ langService.t.contact.errMensaje }}</span>
+          }
+        </div>
+
+        @if (mensajeFeedback) {
+          <div
+            class="feedback-banner"
+            [class.feedback-success]="esFeedbackExito"
+            [class.feedback-error]="!esFeedbackExito"
+            role="status"
+          >
+            <i
+              class="ph-duotone"
+              [class.ph-check-circle]="esFeedbackExito"
+              [class.ph-warning-circle]="!esFeedbackExito"
+              aria-hidden="true"
+            ></i>
+            <span>{{ mensajeFeedback }}</span>
+          </div>
+        }
+
+        <!-- Acciones CTA -->
+        <div class="contact-actions">
+          <button
+            type="submit"
+            class="btn-pill btn-primary-action"
+            [disabled]="contactoForm.invalid || enviando"
+          >
+            <span>{{ langService.t.contact.btnCotizar }}</span>
+            <i class="ph-duotone ph-whatsapp-logo btn-icon" aria-hidden="true"></i>
+          </button>
+
+          <button
+            type="button"
+            (click)="enviarFormulario()"
+            class="btn-pill btn-secondary-action"
+            [disabled]="contactoForm.invalid || enviando"
+          >
+            @if (enviando) {
+              <span>Enviando...</span>
+            } @else {
+              <span>{{ langService.t.contact.btnEnviarEmail }}</span>
+              <i class="ph-duotone ph-paper-plane-tilt btn-icon" aria-hidden="true"></i>
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

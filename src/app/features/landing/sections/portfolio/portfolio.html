@@ -1,0 +1,44 @@
+<section class="portfolio-marquee-section" id="portafolio" aria-label="Nuestros Clientes">
+  <div class="container portfolio-header text-fade-up">
+    <div class="section-badge">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      {{ langService.t.portfolio.badge }}
+    </div>
+    <h2 class="section-title">
+      {{ langService.t.portfolio.titulo }}
+      <span class="highlight text-shimmer">MásSoftware</span>
+    </h2>
+  </div>
+
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <!-- Grupo 1 -->
+      <div class="marquee-group">
+        @for (logo of logos; track $index) {
+          <div class="logo-item">
+            <img [src]="logo.src" [alt]="logo.name" class="client-logo" />
+          </div>
+        }
+        @for (logo of logos; track $index) {
+          <div class="logo-item">
+            <img [src]="logo.src" [alt]="logo.name" class="client-logo" />
+          </div>
+        }
+      </div>
+
+      <!-- Grupo 2 (Duplicado idéntico para loop continuo sin huecos) -->
+      <div class="marquee-group" aria-hidden="true">
+        @for (logo of logos; track $index) {
+          <div class="logo-item">
+            <img [src]="logo.src" alt="" class="client-logo" />
+          </div>
+        }
+        @for (logo of logos; track $index) {
+          <div class="logo-item">
+            <img [src]="logo.src" alt="" class="client-logo" />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

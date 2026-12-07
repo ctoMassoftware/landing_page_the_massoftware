@@ -6,7 +6,6 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
-import twilio from 'twilio';
 import sgMail from '@sendgrid/mail';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
@@ -20,10 +19,26 @@ const angularApp = new AngularNodeAppEngine();
 app.use(express.json());
 
 /**
- * Twilio configuration
+ * Helper to escape HTML characters in user input to prevent injection
  */
-const accountSid = process.env['TWILIO_SID'] || 'SK9da24afe925b4f71f8ea3f387d1e21a3';
-const authToken = process.env['TWILIO_AUTH_TOKEN'] || 'JGcD2Fsev9Bn4v2BaelTCX7k2IMk5Ozq';
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+/**
+ * SendGrid configuration from environment variables
+ */
+const sendgridApiKey = process.env['SENDGRID_API_KEY'];
+if (sendgridApiKey) {
+  sgMail.setApiKey(sendgridApiKey);
+}
+
+const contactEmail = process.env['CONTACT_EMAIL'] || 'contacto@massoftware.co';
 
 /**
  * Email endpoint for sending contact form submissions
@@ -39,25 +54,66 @@ app.post('/api/send-email', async (req, res) => {
       });
     }
 
+    const trimmedNombre = String(nombre).trim();
+    const trimmedEmail = String(email).trim();
+    const trimmedServicio = String(servicio).trim();
+    const trimmedMensaje = String(mensaje).trim();
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(trimmedEmail) || trimmedEmail.length > 254) {
+      return res.status(422).json({
+        success: false,
+        message: 'Formato de correo electrónico inválido',
+      });
+    }
+
+    if (trimmedNombre.length < 2 || trimmedNombre.length > 100) {
+      return res.status(422).json({
+        success: false,
+        message: 'El nombre debe tener entre 2 y 100 caracteres',
+      });
+    }
+
+    if (trimmedMensaje.length < 10 || trimmedMensaje.length > 3000) {
+      return res.status(422).json({
+        success: false,
+        message: 'El mensaje debe tener entre 10 y 3000 caracteres',
+      });
+    }
+
+    if (!sendgridApiKey) {
+      console.warn('SENDGRID_API_KEY no está configurada en las variables de entorno.');
+      return res.status(503).json({
+        success: false,
+        message: 'Servicio de correo temporalmente no disponible (configuración de envío pendiente)',
+      });
+    }
+
     const emailContent = `
 Nuevo Lead - MásSoftware
 
-Nombre: ${nombre}
-Correo: ${email}
-Servicio: ${servicio}
+Nombre: ${trimmedNombre}
+Correo: ${trimmedEmail}
+Servicio: ${trimmedServicio}
 
 Detalles del Proyecto:
-${mensaje}
+${trimmedMensaje}
     `;
 
-    sgMail.setApiKey(authToken);
-
     await sgMail.send({
-      to: 'contacto@massoftware.co',
-      from: email,
-      subject: `Nuevo Lead - ${servicio}`,
+      to: contactEmail,
+      from: contactEmail,
+      replyTo: trimmedEmail,
+      subject: `Nuevo Lead - ${trimmedServicio}`,
       text: emailContent,
-      html: `<pre>${emailContent}</pre>`,
+      html: `
+        <h2>Nuevo Lead - MásSoftware</h2>
+        <p><strong>Nombre:</strong> ${escapeHtml(trimmedNombre)}</p>
+        <p><strong>Correo:</strong> ${escapeHtml(trimmedEmail)}</p>
+        <p><strong>Servicio:</strong> ${escapeHtml(trimmedServicio)}</p>
+        <p><strong>Detalles del Proyecto:</strong></p>
+        <p style="white-space: pre-wrap; font-family: sans-serif;">${escapeHtml(trimmedMensaje)}</p>
+      `,
     });
 
     return res.json({
@@ -72,18 +128,6 @@ ${mensaje}
     });
   }
 });
-
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
 
 /**
  * Serve static files from /browser
@@ -109,7 +153,7 @@ app.use((req, res, next) => {
 });
 
 /**
- * Start the server if this module is the main entry point, or it is ran via PM2.
+ * Start the server if this module is the main entry point, or it is run via PM2.
  * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
  */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {

@@ -1,39 +1,91 @@
 <footer class="footer">
+  <div class="footer__glow" aria-hidden="true"></div>
+
   <div class="container footer__content">
-    
-    <div class="footer__col footer__col--logo">
-      <div class="footer__logo-wrapper">
-        <img src="/logo.png" alt="MásSoftware Logo">
-      </div>
+    <!-- Columna 1: Marca, Eslogan y Estado Operativo -->
+    <div class="footer__col footer__col--brand">
+      <a href="#inicio" class="footer__logo-link" aria-label="MásSoftware Inicio">
+        <div class="footer__logo-wrapper">
+          <img src="/logo.png" alt="MásSoftware Logo" />
+        </div>
+      </a>
       <p class="footer__slogan">{{ langService.t.footer.eslogan }}</p>
+
+      <div class="footer__status-card">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="status-text">AI-First Architecture • Sistemas Activos</span>
+      </div>
     </div>
 
+    <!-- Columna 2: Canales de Contacto Directo -->
     <div class="footer__col">
-      <h4 class="footer__title">{{ langService.t.footer.titContacto }}</h4>
-      <a href="https://wa.me/573117899331" target="_blank" class="footer__contact-item">
-        <span class="footer-icon"><i class="ph-duotone ph-whatsapp-logo"></i></span> +57 3117899331
-      </a>
-      <a href="mailto:hola@massoftware.co" class="footer__contact-item">
-        <span class="footer-icon"><i class="ph-duotone ph-envelope"></i></span> hola@massoftware.co
-      </a>
+      <h3 class="footer__title">{{ langService.t.footer.titContacto }}</h3>
+      <div class="footer__contact-list">
+        <a href="https://wa.me/573117899331" target="_blank" rel="noopener noreferrer" class="footer__contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-whatsapp-logo"></i>
+          </div>
+          <div class="contact-card-info">
+            <span class="contact-card-label">WhatsApp Oficial</span>
+            <span class="contact-card-value">+57 311 789 9331</span>
+          </div>
+          <i class="ph-duotone ph-arrow-up-right contact-card-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="mailto:hola@massoftware.co" class="footer__contact-card">
+          <div class="contact-card-icon" aria-hidden="true">
+            <i class="ph-duotone ph-envelope"></i>
+          </div>
+          <div class="contact-card-info">
+            <span class="contact-card-label">Correo Electrónico</span>
+            <span class="contact-card-value">hola&#64;massoftware.co</span>
+          </div>
+          <i class="ph-duotone ph-arrow-up-right contact-card-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
     </div>
 
+    <!-- Columna 3: Enlaces Rápidos con navegación visual -->
     <div class="footer__col">
-      <h4 class="footer__title">{{ langService.t.footer.titEnlaces }}</h4>
+      <h3 class="footer__title">{{ langService.t.footer.titEnlaces }}</h3>
       <ul class="footer__links">
-        <li><a href="#inicio">{{ langService.t.footer.enlace1 }}</a></li>
-        <li><a href="#proceso">{{ langService.t.footer.enlace2 }}</a></li>
-        <li><a href="#servicios">{{ langService.t.footer.enlace3 }}</a></li>
-        <li><a href="#contacto">{{ langService.t.footer.enlace4 }}</a></li>
+        <li>
+          <a href="#inicio" class="footer__nav-link">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span>{{ langService.t.footer.enlace1 }}</span>
+          </a>
+        </li>
+        <li>
+          <a href="#proceso" class="footer__nav-link">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span>{{ langService.t.footer.enlace2 }}</span>
+          </a>
+        </li>
+        <li>
+          <a href="#servicios" class="footer__nav-link">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span>{{ langService.t.footer.enlace3 }}</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contacto" class="footer__nav-link">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span>{{ langService.t.footer.enlace4 }}</span>
+          </a>
+        </li>
       </ul>
     </div>
-
   </div>
 
+  <!-- Barra inferior -->
   <div class="footer__bottom">
-    <div class="container">
-      <div class="footer__line"></div>
-      <p class="copyright text-center">{{ langService.t.footer.copyright }}</p>
+    <div class="container footer__bottom-inner">
+      <p class="copyright">{{ langService.t.footer.copyright }}</p>
+
+      <a href="#inicio" class="back-to-top" aria-label="Volver al inicio">
+        <span>Subir</span>
+        <i class="ph-duotone ph-arrow-up" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 </footer>

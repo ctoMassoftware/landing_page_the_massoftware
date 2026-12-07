@@ -1,0 +1,33 @@
+<section class="hero-section" id="inicio" #heroSection>
+  <div class="hero__backgrounds" aria-hidden="true">
+    <img src="/Hero-BG-Left.webp" class="hero__pillar hero__pillar--left" alt="" />
+    <img src="/Hero-BG-Right.webp" class="hero__pillar hero__pillar--right" alt="" />
+  </div>
+
+  <div class="hero-content" #heroContent>
+    <div class="hero__text">
+      <div class="section-badge hero__badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        {{ langService.t.hero.badge }}
+      </div>
+
+      <h1 class="hero__title text-reveal">
+        <span class="hero__title-line">{{ langService.t.hero.linea1 }}</span>
+        @if (langService.t.hero.linea2) {
+          <span class="hero__title-line">{{ langService.t.hero.linea2 }}</span>
+        }
+        <span class="highlight text-shimmer text-glow">{{ langService.t.hero.resalte }}</span>
+        <span class="hero__title-line">{{ langService.t.hero.linea3 }}</span>
+      </h1>
+
+      <p class="hero__subtitle text-fade-up">
+        {{ langService.t.hero.subtitulo }}
+      </p>
+
+      <a href="#contacto" class="btn-pill btn-large hero__cta">
+        <span>{{ langService.t.hero.boton }}</span>
+        <i class="ph-duotone ph-arrow-right hero__cta-icon" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
